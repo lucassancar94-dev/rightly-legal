@@ -255,7 +255,7 @@ survive à un redémarrage.</p>
 <p><strong>Durée de conservation :</strong> 13 mois après la dernière modification d’une entrée
 (durée d’abonnement maximale de 12 mois plus le délai des rétrofacturations), puis nous la
 supprimons automatiquement (vérification quotidienne). Ce délai ne vaut que pour la liste des
-remboursements, pas pour les journaux mentionnés en 3.2, 3.3 et 3.6.</p>
+remboursements et le compteur d’utilisation décrit en 3.8, pas pour les journaux mentionnés en 3.2, 3.3 et 3.6.</p>
 <p><strong>Appareils par achat :</strong> afin qu’une preuve d’achat copiée ne débloque pas un
 nombre illimité d’appareils, notre serveur admet au maximum 5 identifiants d’appareil différents
 par achat sur 30 jours. L’accès réviseur pour l’examen de l’app par Google en est exclu, il a sa
@@ -268,6 +268,29 @@ l’identifiant d’achat. Notre hébergeur Render supprime automatiquement ces 
 au maximum.</p>
 <p><strong>Base légale :</strong> art. 6, paragraphe 1, point f) du RGPD (intérêt légitime à la
 protection contre les abus et à ne plus débloquer les achats remboursés).</p>
+
+<h3>3.8 Compteur d’utilisation par achat Apple</h3>
+<p><strong>Quoi :</strong> si vous utilisez « Rightly Pro » avec un achat effectué via Apple et que
+l’IA fournit un résultat, notre serveur le compte pour cet achat. Sont enregistrés : un hachage du
+numéro de transaction d’origine, le nombre d’utilisations ainsi que la date de la première et de la
+dernière utilisation. Aucun texte, aucun identifiant d’appareil, aucun nom, aucune donnée de
+paiement. Nous ne comptons pas les achats effectués via Google Play.</p>
+<p><strong>Pourquoi :</strong> pour détecter les abus de remboursement, c’est-à-dire utiliser un
+achat puis en demander le remboursement. Si vous demandez un remboursement à Apple, Apple nous
+interroge sur l’utilisation. Nous ne pourrions répondre que si vous y avez consenti au préalable dans
+l’app. Nous indiquerions alors à Apple que l’achat a été livré, qu’une période gratuite le précédait
+et, si vous avez utilisé l’achat depuis sa date d’achat, que nous refuserions le remboursement.
+Actuellement, l’app ne demande pas ce consentement. C’est pourquoi nous n’envoyons à Apple aucune
+information d’utilisation et ne répondons pas à ces demandes. Notre serveur écrit seulement une
+ligne de journal avec un hachage de l’identifiant d’achat. Notre hébergeur Render supprime
+automatiquement ces lignes au bout de 30 jours au maximum.</p>
+<p><strong>Où :</strong> sur un support de stockage de notre serveur chez Render, au même endroit que
+la liste des remboursements décrite en 3.7.</p>
+<p><strong>Durée de conservation :</strong> 13 mois après la dernière utilisation d’un achat, puis
+nous supprimons l’entrée automatiquement (vérification quotidienne).</p>
+<p><strong>Base légale :</strong> art. 6, paragraphe 1, point f) du RGPD (intérêt légitime à
+détecter les abus de remboursement) pour l’enregistrement. Une transmission à Apple n’a lieu
+qu’avec votre consentement.</p>
 
 <h3>4. « Accès complet » du clavier</h3>
 <p>

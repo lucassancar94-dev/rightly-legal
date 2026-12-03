@@ -19,6 +19,16 @@ for muss in "Google Ireland Limited" "Google Play Developer API" "obfuscatedAcco
             "accès réviseur pour l’examen de l’app par Google"; do
   grep -q "$muss" fr/index.html || { echo "FEHLER: fr/index.html nennt '$muss' nicht"; fehler=1; }
 done
+# Wächter (03.12.2026): Nutzungszähler je Apple-Kauf (appleVerbrauch.ts) muss in DE und FR stehen,
+# inklusive "keine Nutzungsangaben an Apple ohne Einwilligung".
+for muss in "3.8 Nutzungszähler je Apple-Kauf" "13 Monate nach der letzten Nutzung" \
+            "Darum senden wir Apple keine Nutzungsangaben" "Erstattungsliste und den Nutzungszähler aus 3.8"; do
+  grep -q "$muss" index.html || { echo "FEHLER: index.html nennt '$muss' nicht"; fehler=1; }
+done
+for muss in "3.8 Compteur d’utilisation par achat Apple" "13 mois après la dernière utilisation" \
+            "nous n’envoyons à Apple aucune" "compteur d’utilisation décrit en 3.8"; do
+  grep -q "$muss" fr/index.html || { echo "FEHLER: fr/index.html nennt '$muss' nicht"; fehler=1; }
+done
 grep -q "tägliche" index.html || { echo "FEHLER: index.html nennt die tägliche Löschprüfung nicht"; fehler=1; }
 grep -q "ab 18 Jahren" index.html || { echo "FEHLER: index.html nennt das Mindestalter 18 nicht"; fehler=1; }
 grep -q "Prüfer-Zugang für Googles App-Prüfung" index.html || { echo "FEHLER: index.html nennt den Prüfer-Zugang nicht"; fehler=1; }
