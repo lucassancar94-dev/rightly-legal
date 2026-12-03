@@ -112,7 +112,7 @@ sie in der App jederzeit löschen. Tippst du einen eigenen Befehl an, geht seine
 zusammen mit deinem Text denselben Weg an unseren Server und den KI-Anbieter. Der Name bleibt
 auf dem Gerät. Wählst du bei „Auf Englisch“ eine andere Sprache, geht zusätzlich die gewählte
 Sprache mit.</p>
-<p><strong>Region:</strong> Steht dein iPhone auf Schweiz, Liechtenstein oder Österreich, schickt
+<p><strong>Region:</strong> Steht dein iPhone oder Android-Gerät auf Schweiz, Liechtenstein oder Österreich, schickt
 die App bei jeder KI-Anfrage dieses Länderkürzel mit (zum Beispiel „CH“). Damit schreibt die KI
 Schweizer Rechtschreibung (ss statt ß) oder lässt österreichische Wörter wie „Jänner“ stehen. Der
 KI-Anbieter erfährt dazu nur, welche Schreibweise er nutzen soll. Wir speichern die Region nicht.
@@ -142,15 +142,19 @@ Nutzungsvertrags, ohne diese Übermittlung kann die Funktion nicht erbracht werd
 
 <h3>3.2 Pseudonyme Gerätekennung</h3>
 <p><strong>Was:</strong> Eine zufällige Zeichenfolge, die die App auf deinem Gerät erzeugt.
-Sie enthält keine Angaben über dich oder dein Gerät. Name, Apple-ID oder Kontaktdaten erfahren
-wir dazu nicht.</p>
+Sie enthält keine Angaben über dich oder dein Gerät. Name, Apple-ID, Google-Konto oder Kontaktdaten
+erfahren wir dazu nicht.</p>
 <p><strong>Wozu:</strong> Um das Tageslimit von 50 Aktionen durchzusetzen und um zu zählen,
 wie viele verschiedene Geräte Rightly nutzen. Für die Zählung schreibt unser Server nach jeder
 erfolgreichen Aktion eine Zeile ins Protokoll: einen Hash der Kennung (ein Prüfwert aus einer Einweg-Hashfunktion,
-aus dem sich die Kennung nicht zurückrechnen lässt), die Abo-Art (ohne Abo, Testkauf oder
-App-Store-Abo) und die gewählte Funktion. Text, IP-Adresse und Abo-Nachweis stehen nicht darin. Außerdem nutzen wir die Kennung für
+aus dem sich die Kennung nicht zurückrechnen lässt), die Abo-Art (ohne Abo, Testkauf,
+App-Store-Abo, Google-Play-Abo oder Google-Play-Testkauf) und die gewählte Funktion. Text, IP-Adresse und Abo-Nachweis stehen nicht darin. Außerdem nutzen wir die Kennung für
 die Zählung der Einrichtungsschritte (siehe 3.3) und die Zuordnung der Abo-Meldungen
 (siehe 3.6). Beim Kauf geht die Kennung an Apple.</p>
+<p><strong>Android:</strong> Kaufst du über Google Play, gibt die App die Kennung beim Kauf als
+verschleierte Konto-ID (obfuscatedAccountId) an Google mit. Google nennt sie unserem Server wieder,
+wenn er das Abo prüft (siehe 3.5). Außerdem zählt unser Server je Kauf, wie viele verschiedene
+Kennungen ihn nutzen (siehe 3.7).</p>
 <p><strong>Wie lange:</strong> Der Zähler für das Tageslimit liegt im Arbeitsspeicher unseres
 Servers, längstens bis zum Ende des Kalendertags (Zeitzone Europe/Berlin), und wird danach
 verworfen. Die Protokollzeilen löscht unser Hoster Render automatisch nach höchstens 30 Tagen.</p>
@@ -163,6 +167,8 @@ erreicht wurden: App geöffnet, Schritte der Anleitung, Tastatur aktiviert, Beza
 gesehen, Kauf bestätigt, abgebrochen oder fehlgeschlagen. Mit jeder Meldung gehen die
 Gerätekennung (siehe 3.2) und die App-Version mit. Ins Protokoll schreibt unser Server davon
 nur einen Hash der Kennung, den Schritt und die Version. Kein Text, keine IP-Adresse.</p>
+<p><strong>Android:</strong> Die Android-App meldet über denselben Weg dieselben Schritte und
+zusätzlich, ob die Tastatur in den Android-Einstellungen eingeschaltet und ausgewählt wurde.</p>
 <p><strong>Wozu:</strong> Um zu sehen, an welchem Schritt die Einrichtung hängt, und sie zu
 verbessern.</p>
 <p><strong>Wie lange:</strong> Die Meldungen stehen nur im Protokoll unseres Servers. Unser
@@ -189,9 +195,17 @@ längstens fünf Minuten im Arbeitsspeicher behalten, damit nicht jede Anfrage n
 muss.</p>
 <p><strong>Zahlungsabwicklung:</strong> Die Zahlung läuft vollständig über deine Apple-ID.
 Wir erhalten von Apple keine Zahlungsdaten, keinen Namen und keine Adresse.</p>
+<p><strong>Android (Google Play):</strong> Hast du „Rightly Pro“ über Google Play abonniert,
+sendet die App statt des Apple-Nachweises den Kauf-Token von Google Play mit. Unser Server
+fragt damit über die Google Play Developer API bei Google nach, ob das Abo gilt, wann es endet,
+welche Bestellnummer zuletzt bezahlt wurde und ob diese Bestellung erstattet wurde. Einen neuen
+Kauf bestätigt der Server dabei bei Google. Den Token speichern wir nicht, ins Protokoll kommt nur
+ein Hash davon. Das Prüfergebnis bleibt für längstens zehn Minuten im Arbeitsspeicher. Die Zahlung
+läuft vollständig über dein Google-Konto bei Google Play. Aus Googles Antworten werten wir nur
+Abo-Stand, Ablauf, Bestellnummer und Erstattungsstand aus, Zahlungsdaten erhalten wir nicht.</p>
 <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO.</p>
 
-<h3>3.6 Abo-Meldungen von Apple</h3>
+<h3>3.6 Abo-Meldungen von Apple und Google</h3>
 <p><strong>Was:</strong> Apple teilt unserem Server alle Ereignisse zu deinem Abo mit, zum
 Beispiel Beginn einer Probezeit, Kauf, Verlängerung, fehlgeschlagene Zahlung, Ablauf,
 Kündigung und Erstattung. Jede Meldung enthält eine
@@ -201,12 +215,35 @@ davon nur einen Hash.</p>
 <p><strong>Was wir speichern:</strong> Von der Transaktionsnummer nur einen gekürzten Hash (ein
 Pseudonym), nicht die Nummer selbst. Dazu den Hash der Gerätekennung, die Art des Ereignisses
 und ob es ein Testkauf war, Produkt, Angebot und Preis. Keinen Namen, keine Apple-ID, keine Zahlungsdaten.</p>
+<p><strong>Google Play:</strong> Google meldet unserem Server Ereignisse zu einem Abo aus
+Google Play, zum Beispiel Kauf, Verlängerung, Kündigung, Ablauf, Widerruf und Erstattung. Jede
+Meldung enthält den Kauf-Token. Der Server holt daraufhin den aktuellen Stand bei Google (siehe
+3.5). Ins Protokoll schreibt er nur die Art des Ereignisses und einen Hash des Tokens.</p>
 <p><strong>Wozu:</strong> Um zu sehen, wie viele Probezeiten zu einem Abo werden und wo
-Käufe abbrechen.</p>
+Käufe abbrechen, und um erstattete Käufe zu sperren (siehe 3.7).</p>
 <p><strong>Wie lange:</strong> Nur im Protokoll unseres Servers. Unser Hoster Render löscht
 es automatisch nach höchstens 30 Tagen.</p>
 <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an
 der Messung, wie Rightly genutzt wird).</p>
+
+<h3>3.7 Erstattungsliste und Schutz vor Missbrauch</h3>
+<p><strong>Was:</strong> Erstatten Apple oder Google einen Kauf oder widerrufen ihn, merkt sich
+unser Server das, damit der erstattete Kauf „Rightly Pro“ nicht weiter freischaltet. Gespeichert
+werden ein Hash der Kauf-ID (bei Apple der ursprünglichen Transaktionsnummer, bei Google des
+Kauf-Tokens), ob der Kauf gesperrt ist und wann das galt, bei Apple das Kaufdatum der erstatteten
+Transaktion, bei Google die Bestellnummer der erstatteten Bestellung. Nehmen Apple oder Google die
+Erstattung zurück oder folgt ein neuer bezahlter Kauf, vermerken wir die Aufhebung. Keine
+Gerätekennung, kein Name, keine Zahlungsdaten.</p>
+<p><strong>Wo:</strong> Auf einem Datenträger unseres Servers bei Render, damit die Sperre einen
+Neustart übersteht.</p>
+<p><strong>Wie lange:</strong> 13 Monate nach der letzten Änderung eines Eintrags (längste
+Abo-Laufzeit 12 Monate plus Zeit für Rückbuchungen). Danach löschen wir ihn. Diese Frist gilt nur
+für die Erstattungsliste, nicht für die Protokolle aus 3.2, 3.3 und 3.6.</p>
+<p><strong>Geräte je Kauf:</strong> Damit ein kopierter Kaufnachweis nicht beliebig viele Geräte
+freischaltet, zählt unser Server je Kauf höchstens 5 verschiedene Gerätekennungen in 30 Tagen.
+Diese Zählung liegt nur im Arbeitsspeicher und ist nach 30 Tagen oder einem Neustart weg.</p>
+<p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am
+Schutz vor Missbrauch und daran, erstattete Käufe nicht weiter freizuschalten).</p>
 
 <h3>4. „Vollzugriff“ der Tastatur</h3>
 <p>
@@ -222,6 +259,12 @@ der Messung, wie Rightly genutzt wird).</p>
   mit, während du tippst, wir sammeln keine Tastenanschläge und übertragen nichts im
   Hintergrund.
 </p>
+<p>
+  <strong>Android:</strong> Android kennt keinen „Vollzugriff“. Es gilt aber dasselbe: Die
+  Tastatur sendet deinen Text nur auf deinen Knopfdruck. In der Einführung der Android-App
+  erkennt die App, ob du den Übungstext kopiert hast. Dafür vergleicht sie den Inhalt der
+  Zwischenablage auf dem Gerät mit dem Übungstext. Dabei verlässt nichts das Gerät.
+</p>
 
 <h3>5. Empfänger</h3>
 <div class="wrap">
@@ -235,6 +278,9 @@ der Messung, wie Rightly genutzt wird).</p>
       Ersatzanbieter)</td><td>Irland, Konzern mit Sitz in den USA</td></tr>
   <tr><td>Render Services, Inc.</td><td>Betrieb des Servers</td><td>USA (Rechenzentrum und Unternehmen)</td></tr>
   <tr><td>Apple Inc.</td><td>Zahlungsabwicklung und Abo-Verwaltung</td><td>USA</td></tr>
+  <tr><td>Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland</td><td>Zahlungsabwicklung
+      und Abo-Verwaltung bei Google Play (Android), Prüfung des Abos über die Google Play
+      Developer API</td><td>Irland, Konzern mit Sitz in den USA</td></tr>
 </table>
 </div>
 
@@ -257,11 +303,13 @@ der Messung, wie Rightly genutzt wird).</p>
 </p>
 <p>
   Unser Server läuft bei Render in einem Rechenzentrum in den USA. Alles, was die App an ihn
-  schickt (Text, Befehl, Gerätekennung, IP-Adresse, Abo-Nachweis, bei CH, LI und AT die Region, bei französischer App-Sprache das Kürzel „fr“), gelangt also in die USA.
+  schickt (Text, Befehl, Gerätekennung, IP-Adresse, Abo-Nachweis oder Kauf-Token von Google Play, bei CH, LI und AT die Region, bei französischer App-Sprache das Kürzel „fr“), gelangt also in die USA.
   Render ist ein US-Unternehmen und unter dem EU-US Data Privacy Framework zertifiziert. Das ist
   die Grundlage (Angemessenheitsbeschluss, Art. 45 DSGVO); hilfsweise gelten die
   Standardvertragsklauseln aus dem Auftragsverarbeitungsvertrag von Render. Die Zahlung wickelt
   Apple über deine Apple-ID in eigener Verantwortung nach Apples eigener Datenschutzrichtlinie ab.
+  Auf Android wickelt Google die Zahlung über dein Google-Konto in eigener Verantwortung nach
+  Googles eigener Datenschutzerklärung ab.
 </p>
 <p>
   Trotz dieser Garantien lässt sich nicht vollständig ausschließen, dass US-Behörden auf
@@ -275,7 +323,8 @@ der Messung, wie Rightly genutzt wird).</p>
   <li>Keine Analyse- oder Absturz-Werkzeuge von Dritten</li>
   <li>Kein Verkauf und keine Weitergabe von Daten zu Werbezwecken</li>
   <li>Kein Auslesen von Tastenanschlägen oder anderen Apps. Die Zwischenablage liest die
-      Tastatur nur, wenn du „Was steht da?“ antippst.</li>
+      Tastatur nur, wenn du „Was steht da?“ antippst. Auf Android vergleicht die App sie
+      außerdem in der Einführung auf dem Gerät mit dem Übungstext (siehe 4).</li>
 </ul>
 
 <h3>8. Deine Rechte</h3>
@@ -336,6 +385,10 @@ der Messung, wie Rightly genutzt wird).</p>
   Verlängerung, Kündigung und Rückerstattungen laufen über deine Apple-ID.
 </p>
 <p>
+  Auf Android kaufst du „Rightly Pro“ über Google Play. Zahlung, Verlängerung, Kündigung und
+  Rückerstattungen laufen dann über dein Google-Konto nach den Bedingungen von Google Play.
+</p>
+<p>
   <strong>Leistungsumfang:</strong> „Rightly Pro“ umfasst bis zu 50 KI-Aktionen pro Tag
   (Umformulieren, E-Mail, Englisch, Rechtschreibung). Das Limit schützt den Dienst vor
   Überlastung und Missbrauch. Ohne aktives Abonnement stehen die KI-Funktionen nicht zur
@@ -374,6 +427,6 @@ der Messung, wie Rightly genutzt wird).</p>
   an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
 </p>
 
-<p class="stand">Stand: 16. November 2026</p>
+<p class="stand">Stand: 3. Dezember 2026</p>
 
 </main>
