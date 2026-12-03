@@ -12,9 +12,25 @@ for muss in "Google Ireland Limited" "Google Play Developer API" "obfuscatedAcco
             "3.7 Erstattungsliste" "13 Monate nach der letzten Änderung" "Dabei verlässt nichts das Gerät"; do
   grep -q "$muss" index.html || { echo "FEHLER: index.html nennt '$muss' nicht"; fehler=1; }
 done
+# Wächter (03.12.2026, Prüferbefund): Französisch muss dieselben Google-Kernsätze tragen.
+for muss in "Google Ireland Limited" "Google Play Developer API" "obfuscatedAccountId" \
+            "3.7 Liste des remboursements" "13 mois après la dernière modification" \
+            "vérification quotidienne" "Rien ne quitte l’appareil" "âgées de 18 ans" \
+            "accès réviseur pour l’examen de l’app par Google"; do
+  grep -q "$muss" fr/index.html || { echo "FEHLER: fr/index.html nennt '$muss' nicht"; fehler=1; }
+done
+grep -q "tägliche" index.html || { echo "FEHLER: index.html nennt die tägliche Löschprüfung nicht"; fehler=1; }
+grep -q "ab 18 Jahren" index.html || { echo "FEHLER: index.html nennt das Mindestalter 18 nicht"; fehler=1; }
+grep -q "Prüfer-Zugang für Googles App-Prüfung" index.html || { echo "FEHLER: index.html nennt den Prüfer-Zugang nicht"; fehler=1; }
+# Veraltete Aussagen dürfen nicht zurückkommen (Cache-Zeit, Mindestalter 16 laut Play-Formular 18+).
+for verboten in "längstens zehn Minuten" "längstens fünf Minuten" "16 Jahren" "16 ans" "cinq minutes"; do
+  for f in index.html fr/index.html; do
+    grep -q "$verboten" "$f" && { echo "FEHLER: '$verboten' steht noch in $f"; fehler=1; }
+  done
+done
 # Keine Gedankenstriche (Lucas, Regel 6).
 for f in index.html fr/index.html; do
   grep -q "[–—]" "$f" && { echo "FEHLER: Gedankenstrich in $f"; fehler=1; }
 done
-[ $fehler = 0 ] && echo "ok: Adresse, Google Play, keine Gedankenstriche"
+[ $fehler = 0 ] && echo "ok: Adresse, Google Play DE und FR, Alter 18, keine Gedankenstriche"
 exit $fehler
