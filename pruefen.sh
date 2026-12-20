@@ -38,6 +38,9 @@ for verboten in "längstens zehn Minuten" "längstens fünf Minuten" "16 Jahren"
     grep -q "$verboten" "$f" && { echo "FEHLER: '$verboten' steht noch in $f"; fehler=1; }
   done
 done
+# Wächter (20.12.2026): Ab 1.0.15 fragen App und Tastatur beim Öffnen nach einem Update.
+grep -q "ob ein Update" index.html || { echo "FEHLER: index.html nennt die Update-Abfrage nicht"; fehler=1; }
+grep -q "Vérification des mises à jour" fr/index.html || { echo "FEHLER: fr/index.html nennt die Update-Abfrage nicht"; fehler=1; }
 # Keine Gedankenstriche (Lucas, Regel 6).
 for f in index.html fr/index.html; do
   grep -q "[–—]" "$f" && { echo "FEHLER: Gedankenstrich in $f"; fehler=1; }
